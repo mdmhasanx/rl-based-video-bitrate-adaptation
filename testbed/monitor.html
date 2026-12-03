@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE 5280 RL-Based Video Bitrate Adaptation</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4f3f0;
+  --surface-1: #fcfcfb;
+  --border: #e3e2dd;
+  --grid: #ecebe7;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #7b7a75;
+  --series-1: #2a78d6;      /* selected bitrate / reward */
+  --series-2: #eb6834;      /* received / 1 s mean reward */
+  --reference: #a3a29c;     /* capacity, deadline */
+  --reference-fill: rgba(140, 139, 133, 0.16);
+  --critical: #c4302b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #111110;
+    --surface-1: #1a1a19;
+    --border: #2e2e2c;
+    --grid: #262624;
+    --text-primary: #f0efec;
+    --text-secondary: #c3c2b7;
+    --text-muted: #8f8e88;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --reference: #77766f;
+    --reference-fill: rgba(160, 159, 152, 0.14);
+    --critical: #e66767;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #111110;
+  --surface-1: #1a1a19;
+  --border: #2e2e2c;
+  --grid: #262624;
+  --text-primary: #f0efec;
+  --text-secondary: #c3c2b7;
+  --text-muted: #8f8e88;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --reference: #77766f;
+  --reference-fill: rgba(160, 159, 152, 0.14);
+  --critical: #e66767;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { width: 100%; padding: 12px 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 14px; }
+h1 { font-size: 20px; margin: 0; font-weight: 600; }
+#status { color: var(--text-secondary); font-size: 13px; }
+#status .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--series-1); margin-right: 6px; vertical-align: 1px; }
+#status.stale .dot { background: var(--critical); }
+.controls { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.controls button {
+  font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary);
+}
+.controls button[aria-pressed="true"] { color: var(--text-primary); border-color: var(--text-muted); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.tile .label { color: var(--text-secondary); font-size: 12px; }
+.tile .value { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .unit { font-size: 13px; color: var(--text-muted); font-weight: 400; margin-left: 3px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px 14px 8px; margin-bottom: 12px; position: relative; }
+.card h2 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-secondary); font-size: 12px; margin-bottom: 4px; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 0; margin-right: 6px;
+  vertical-align: 3px; border-top: 2px solid var(--c); }
+.legend span.area::before { height: 9px; border: 0; background: var(--reference-fill);
+  border-top: 2px solid var(--reference); vertical-align: 0; }
+.card h2 small { margin-left:6px; color:var(--text-muted); font-size:11px; font-weight:400; }
+.legend span.dash::before { border-top-style: dashed; }
+canvas { display: block; width: 100%; height: 220px; touch-action: none; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; display: none; z-index: 2;
+  font-variant-numeric: tabular-nums; }
+.tip .row { display: flex; align-items: center; gap: 6px; }
+.tip .sw { width: 10px; height: 2px; background: var(--c); }
+.tip b { margin-left: auto; padding-left: 12px; font-weight: 600; }
+details { margin-top: 6px; }
+summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+th, td { text-align: right; padding: 3px 8px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-secondary); font-weight: 500; }
+.note { color: var(--text-muted); font-size: 12px; margin-top: 10px; }
+.videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.videos[hidden] { display: none; }
+.video { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 12px; }
+.video h2 { font-size: 14px; margin: 0 0 6px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+.video h2 span { color: var(--text-muted); font-weight: 400; font-size: 12px; }
+.frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+.frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.frame .msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 16px; color: #c3c2b7; font-size: 13px; }
+#trace-preview { display:block; width:100%; max-width:640px; height:92px; margin:8px 0; }
+#controller-form { width:100%; }
+.dashboard { display:grid; grid-template-columns:minmax(0, 38fr) minmax(0, 62fr); gap:8px; min-height:0; flex:1; }
+.dashboard:has(.videos[hidden]) { grid-template-columns:minmax(0, 1fr); }
+main { display:flex; flex-direction:column; height:100dvh; min-height:390px; padding:8px 12px; }
+header { gap:4px 12px; margin-bottom:6px; align-items:center; }
+h1 { font-size:16px; }
+.tiles { grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; margin-bottom:6px; }
+.tile { padding:4px 7px; }
+.tile .value { font-size:18px; }
+.tile .label { font-size:11px; }
+#controller-form { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:4px 10px; }
+#controller-form[hidden] { display:none; }
+#trace-details { margin:0; }
+#trace-details[open] :is(canvas, span) { z-index:4; }
+#trace-preview { position:absolute; width:min(480px, 82vw); height:70px; margin:0;
+  background:var(--surface-1); border:1px solid var(--border); padding:5px; top:100%; left:0; }
+#trace-stats { position:absolute; background:var(--surface-1); border:1px solid var(--border);
+  width:max-content; max-width:82vw; top:calc(100% + 70px); left:0; padding:4px 6px; }
+#playback-controls { margin:0 0 6px; align-items:center; }
+.dashboard .videos { grid-template-columns:minmax(0, 1fr); grid-template-rows:repeat(2, minmax(0, 1fr)); gap:8px; margin:0; min-height:0; }
+.plots { display:grid; grid-template-rows:repeat(3, minmax(0, 1fr)); gap:6px; min-height:0; min-width:0; }
+.video, .dashboard .card { display:flex; flex-direction:column; min-height:0; margin:0; padding:5px 8px; }
+.video h2 { margin:0 0 3px; }
+.video h2 span { font-size:10px; }
+.video .frame, .dashboard .card canvas { flex:1; min-height:0; height:0; }
+.video .frame { aspect-ratio:auto; }
+.quality-overlay { position:absolute; bottom:8px; left:8px; z-index:1;
+  padding:5px 8px; border-radius:5px; background:rgba(0,0,0,.78); color:#fff;
+  font-size:12px; font-variant-numeric:tabular-nums; }
+.frame img[hidden], .frame canvas[hidden] { display:none; }
+#decision-table[open] { position:absolute; left:8px; right:8px; bottom:5px; z-index:3;
+  max-height:min(45vh, 360px); overflow:auto; background:var(--surface-1);
+  border:1px solid var(--border); border-radius:6px; padding:6px; }
+@media (max-width: 680px) {
+  .dashboard { grid-template-columns:minmax(0, 1fr); grid-template-rows:minmax(0, 29fr) minmax(0, 71fr); }
+  .dashboard:has(.videos[hidden]) { grid-template-rows:minmax(0, 1fr); }
+  .dashboard .videos { grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:minmax(0, 1fr); }
+  .tiles { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .video h2 span { display:none; }
+}
+.frame canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>EE 5280 RL-Based Video Bitrate Adaptation</h1>
+    <span id="status" role="status" hidden><span class="dot"></span><span id="status-text"></span></span>
+    <label for="plot-view">Plots
+      <select id="plot-view">
+        <option value="raw" selected>Raw values</option>
+        <option value="mean">1 s mean</option>
+      </select>
+    </label>
+    <form id="controller-form" hidden>
+      <label for="controller-choice">Controller</label>
+      <select id="controller-choice">
+        <option value="dqn">DQN (switch penalty 0.1)</option>
+        <option value="dqn03">DQN (switch penalty 0.3)</option>
+        <option value="dqn7">DQN (7 actions, switch penalty 0.6)</option>
+        <option value="fixed2000">Fixed 2 Mbps</option>
+        <option value="fixed4000">Fixed 4 Mbps</option>
+        <option value="fixed9000">Fixed 9 Mbps</option>
+        <option value="fixed16000">Fixed 16 Mbps</option>
+      </select>
+      <label for="trace-choice">Trace</label>
+      <select id="trace-choice" required></select>
+      <label>Run duration <select id="run-duration">
+        <option value="20">20 s</option><option value="30">30 s</option><option value="60" selected>60 s</option><option value="180">3 min</option>
+      </select></label>
+      <label title="Repeat the source and trace continuously"><input type="checkbox" id="run-loop"> Loop run</label>
+      <button type="submit">Start run</button>
+      <span id="controller-status" role="status"></span>
+      <details id="trace-details">
+        <summary>Trace preview</summary>
+        <canvas id="trace-preview" width="640" height="92" aria-label="Capacity trace preview"></canvas>
+        <span id="trace-stats"></span>
+      </details>
+    </form>
+  </header>
+
+  <section class="tiles">
+    <div class="tile"><div class="label">Capacity</div><div class="value" id="t-cap">–<span class="unit">Mbps</span></div></div>
+    <div class="tile"><div class="label">Encoder target</div><div class="value" id="t-bit">–<span class="unit">Mbps</span></div></div>
+    <div class="tile"><div class="label">Received</div><div class="value" id="t-recv">–<span class="unit">Mbps</span></div></div>
+    <div class="tile"><div class="label">Avg SSIM</div><div class="value" id="t-ssim">–</div></div>
+    <div class="tile"><div class="label">Reward/decision, through playhead</div><div class="value" id="t-rall">–</div></div>
+    <div class="tile"><div class="label">Deadline misses, through playhead</div><div class="value" id="t-miss">–<span class="unit">%</span></div></div>
+  </section>
+
+  <div id="playback-controls" class="controls" role="group" aria-label="Playback">
+    <button id="video-back" type="button">−5 s</button>
+    <button id="video-toggle" type="button">Pause</button>
+    <button id="video-forward" type="button">+5 s</button>
+    <span id="video-position" role="status">Waiting for data</span>
+  </div>
+  <div class="dashboard">
+  <section class="videos" id="videos" hidden>
+    <div class="video"><h2>Sender <span>source video, before H.264</span></h2>
+      <div class="frame"><img hidden id="v-sender" alt="Sender video"><canvas id="replay-sender" width="480" height="270" hidden aria-label="sender replay"></canvas><div class="msg" id="m-sender">Starting sender…</div></div></div>
+    <div class="video"><h2>Receiver <span>decoded after the emulated network</span></h2>
+      <div class="frame"><img hidden id="v-receiver" alt="Received video"><canvas id="replay-receiver" width="480" height="270" hidden aria-label="receiver replay"></canvas><div class="msg" id="m-receiver">Waiting for sender…</div><div id="quality-overlay" class="quality-overlay" hidden></div></div></div>
+  </section>
+
+  <section class="plots" aria-label="Run charts">
+  <div class="card">
+    <h2>Bitrate and capacity (Mbps)</h2>
+    <div class="legend"><span class="area">Capacity</span><span style="--c:var(--series-1)">Encoder target</span><span style="--c:var(--series-2)">Received</span></div>
+    <canvas id="c-rate"></canvas>
+  </div>
+  <div class="card">
+    <h2>Structural Similarity Index Measure (SSIM) <small id="ssim-description">1 = identical to sender</small></h2>
+    <div class="legend"><span style="--c:var(--series-2)">Similarity index</span></div>
+    <canvas id="c-ssim" aria-label="SSIM over time" aria-describedby="ssim-description"></canvas>
+  </div>
+  <div class="card">
+    <h2>Frame delay (ms)</h2>
+    <div class="legend"><span style="--c:var(--series-1)">Mean frame delay</span><span class="dash" style="--c:var(--reference)">Deadline</span></div>
+    <canvas id="c-delay"></canvas>
+    <details id="decision-table">
+      <summary>Table: last 20 decisions</summary>
+      <table><thead><tr><th>Time (s)</th><th>Capacity</th><th>Encoder target</th><th>Received (prior window)</th><th>Delay (ms)</th><th>Misses</th><th>Reward</th></tr></thead>
+      <tbody id="table"></tbody></table>
+    <p class="note">Rewards use simulator.py's formula and appear once all frames of a decision have reached their deadline, so the reward line trails the bitrate line by about 0.2 s.</p>
+    </details>
+  </div>
+  </section>
+  </div>
+</main>
+
+<script>
+const data = { decisions: [], capacity: [], rewards: [], quality: [], deadline: 100, done: false };
+let lastOk = 0;
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+const controllerForm = document.getElementById('controller-form');
+const runDuration = document.getElementById('run-duration');
+const runLoop = document.getElementById('run-loop');
+runLoop.addEventListener('change', () => { runDuration.disabled = runLoop.checked || traceChoice.value === 'baseline_20s'; });
+controllerForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = controllerForm.querySelector('button');
+  const status = document.getElementById('controller-status');
+  const mode = document.getElementById('controller-choice').value;
+  button.disabled = true;
+  status.textContent = 'Starting…';
+  try {
+    const query = new URLSearchParams({
+      trace: traceChoice.value, duration: runDuration.value, loop: Number(runLoop.checked)
+    });
+    const response = await fetch('/run/' + mode + '?' + query, {
+      method: 'POST', headers: { 'X-Testbed-Control': '1' }
+    });
+    if (response.status === 409) throw new Error(await response.text());
+    if (!response.ok) throw new Error('Could not start run (' + response.status + ')');
+    plotView.value = 'raw';
+    location.reload();
+  } catch (error) {
+    status.textContent = error.message;
+    button.disabled = false;
+  }
+});
+
+const traceChoice = document.getElementById('trace-choice');
+const tracePreview = document.getElementById('trace-preview');
+async function previewTrace() {
+  const choice = traceChoice.value;
+  const response = await fetch('/traces?trace=' + encodeURIComponent(choice));
+  if (!response.ok || choice !== traceChoice.value) return;
+  const points = await response.json();
+  const ctx = tracePreview.getContext('2d');
+  const end = points.at(-1)[0], rates = points.map(point => point[1]);
+  const min = Math.min(...rates), max = Math.max(...rates);
+  ctx.clearRect(0, 0, 640, 92);
+  ctx.strokeStyle = css('--series-1');
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  points.forEach(([t, c], i) => {
+    const x = 3 + 634 * t / Math.max(end, 1);
+    const y = 87 - 82 * c / Math.max(max, 1);
+    if (i) ctx.lineTo(x, y);
+    else ctx.moveTo(x, y);
+  });
+  ctx.stroke();
+  document.getElementById('trace-stats').textContent =
+    `${(end - points[0][0] + (points[1]?.[0] - points[0][0] || 0.1)).toFixed(1)} s, ${min.toFixed(1)}–${max.toFixed(1)} Mbps (vertical scale starts at zero)`;
+}
+function traceError(error) {
+  document.getElementById('controller-status').textContent = error.message;
+}
+async function loadTraces(active) {
+  try {
+    const response = await fetch('/traces');
+    if (!response.ok) throw new Error('Could not load traces');
+    const names = await response.json();
+    traceChoice.replaceChildren(...names.map(name =>
+      new Option(name === 'baseline_20s' ? '20 s comparison baseline' : name, name)));
+    if (names.includes(active)) traceChoice.value = active;
+    if (active === 'baseline_20s') runDuration.disabled = true;
+    await previewTrace();
+  } catch (error) { traceError(error); }
+}
+traceChoice.addEventListener('change', () => {
+  if (traceChoice.value === 'baseline_20s') {
+    runDuration.value = '20';
+    runLoop.checked = false;
+    runDuration.disabled = true;
+  } else {
+    runDuration.disabled = runLoop.checked;
+  }
+  previewTrace().catch(traceError);
+});
+document.getElementById('trace-details').addEventListener('toggle', event => {
+  if (event.currentTarget.open) previewTrace().catch(traceError);
+});
+
+/* ---------- data ---------- */
+async function poll() {
+  try {
+    const q = `d=${data.decisions.length}&c=${data.capacity.length}&r=${data.rewards.length}&q=${data.quality.length}`;
+    const res = await fetch(`/data?${q}`, { cache: 'no-store' });
+    const j = await res.json();
+    data.decisions.push(...j.decisions);
+    data.capacity.push(...j.capacity);
+    data.rewards.push(...j.rewards);
+    data.quality.push(...(j.quality || []));
+    data.deadline = j.deadline_ms; data.done = j.done; data.startedAt = j.started_at;
+    setupVideo(j.video || {});
+    if (j.title.startsWith('Live testbed · ') && controllerForm.hidden) {
+      controllerForm.hidden = false;
+      if (j.run_settings) {
+        runDuration.value = j.run_settings.duration;
+        runLoop.checked = j.run_settings.loop;
+        runDuration.disabled = runLoop.checked;
+      }
+      const select = document.getElementById('controller-choice');
+      const active = Array.from(select.options).find(option =>
+        j.title.startsWith('Live testbed · ' + option.text + ' · '));
+      if (active) select.value = active.value;
+      loadTraces(j.title.split(' · ')[2]);
+    }
+    data.runError = j.done && typeof j.title === 'string' && j.title.includes(' stopped (exit ') ? j.title.replaceAll(' · ', ' / ') : '';
+    lastOk = Date.now();
+  } catch (e) { /* server gone: shown as stale */ }
+  updateStatus();
+  updatePlayback();
+}
+setInterval(poll, 500);
+poll();
+
+function updateStatus() {
+  const el = document.getElementById('status'), txt = document.getElementById('status-text');
+  const stale = Date.now() - lastOk > 3000;
+  el.classList.toggle('stale', stale);
+  txt.textContent = stale ? 'Monitor disconnected' : (data.runError || '');
+  el.hidden = !txt.textContent;
+}
+
+/* ---------- shared playback ---------- */
+const sides = ['sender', 'receiver'];
+const snapshots = [];
+const replayToggle = document.getElementById('video-toggle');
+const replayPosition = document.getElementById('video-position');
+let videoReady = false, senderReady = false, capturing = false;
+let playhead = null, playing = false;
+
+function previewEnd() {
+  return Math.max(0, data.decisions.at(-1)?.[0] ?? 0, snapshots.at(-1)?.time ?? 0);
+}
+
+function setupVideo(video) {
+  if (videoReady || !Object.keys(video).length) return;
+  videoReady = true;
+  document.getElementById('videos').hidden = false;
+  function connect(side) {
+    const img = document.getElementById('v-' + side);
+    const msg = document.getElementById('m-' + side);
+    const source = video[side];
+    if (!source) { msg.textContent = 'No stream configured'; return; }
+    const url = /^\d+$/.test(source) ? `${location.protocol}//${location.hostname}:${source}/stream.mjpg` : source;
+    const attempt = () => {
+      if (!data.done) img.src = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+    };
+    img.onload = () => {
+      msg.style.display = 'none';
+      if (playhead === null) img.hidden = false;
+      if (side === 'sender' && !senderReady) {
+        senderReady = true;
+        document.getElementById('m-receiver').textContent = 'Starting receiver…';
+        connect('receiver');
+      }
+    };
+    img.onerror = () => {
+      img.hidden = true;
+      if (data.done || snapshots.length) return;
+      setTimeout(attempt, 500);
+    };
+    attempt();
+  }
+  if (video.sender) connect('sender');
+  else { senderReady = true; connect('receiver'); }
+}
+
+function updatePlayback() {
+  const shown = playhead ?? previewEnd();
+  const useSnapshot = playhead !== null || data.done;
+  const frame = useSnapshot ? snapshots.findLast(item => item.time <= shown) : null;
+  sides.forEach((side, index) => {
+    const canvas = document.getElementById('replay-' + side);
+    const img = document.getElementById('v-' + side);
+    canvas.hidden = !useSnapshot || (!frame && canvas.hidden);
+    img.style.visibility = useSnapshot ? 'hidden' : 'visible';
+    if (frame) canvas.getContext('2d').drawImage(frame.images[index], 0, 0, canvas.width, canvas.height);
+  });
+  const overlay = document.getElementById('quality-overlay');
+  overlay.hidden = !videoReady || !data.decisions.length;
+  const scores = data.quality.filter(([time]) => time > shown - 1 && time <= shown);
+  const ssim = scores.length ? scores.reduce((sum, [, score]) => sum + score, 0) / scores.length : null;
+  const fps = valueAt(data.decisions, shown, 6);
+  const bitrate = valueAt(data.decisions, shown);
+  overlay.textContent = `${fmt(bitrate, 0)} Mbps target, ${fmt(fps, 0)} on-time fps, SSIM ${fmt(ssim, 3)}`;
+  overlay.title = 'SSIM is the 1 s mean for matched decoded frames, measured on luminance. On-time FPS counts complete frames within the deadline.';
+  const active = playhead === null ? !data.done : playing;
+  replayToggle.textContent = active ? 'Pause' : 'Play';
+  replayPosition.textContent = `${shown.toFixed(1)} s (${playhead === null ? (data.done ? 'Finished' : 'Live') : (playing ? 'Playing' : 'Paused')})`;
+  render();
+}
+
+function seek(seconds) {
+  const end = previewEnd();
+  if (!end) return;
+  const earliest = snapshots[0]?.time ?? 0;
+  const next = Math.max(earliest, Math.min(end, (playhead ?? end) + seconds));
+  if (next >= end && !data.done) { playhead = null; playing = false; }
+  else playhead = next;
+  updatePlayback();
+}
+
+document.getElementById('video-back').onclick = () => seek(-5);
+document.getElementById('video-forward').onclick = () => seek(5);
+replayToggle.onclick = () => {
+  const end = previewEnd();
+  if (!end) return;
+  if (playhead === null) {
+    playhead = data.done ? (snapshots[0]?.time ?? 0) : end;
+    playing = data.done;
+  } else {
+    if (!playing && playhead >= end && data.done) playhead = snapshots[0]?.time ?? 0;
+    playing = !playing;
+  }
+  updatePlayback();
+};
+let lastTick = performance.now();
+setInterval(() => {
+  const now = performance.now();
+  if (playhead !== null && playing) {
+    playhead += (now - lastTick) / 1000;
+    const end = previewEnd();
+    if (playhead >= end) {
+      playhead = data.done ? end : null;
+      playing = false;
+    }
+    updatePlayback();
+  }
+  lastTick = now;
+}, 100);
+setInterval(async () => {
+  if (!senderReady || controllerForm.hidden || capturing || data.done || data.startedAt == null) return;
+  capturing = true;
+  try {
+    const frames = await Promise.all([8061, 8062].map(async port => {
+      const response = await fetch(`http://${location.hostname}:${port}/frame.jpg`,
+        { cache: 'no-store', signal: AbortSignal.timeout(1500) });
+      if (!response.ok) throw new Error('Preview not ready');
+      return response.blob();
+    }));
+    const images = await Promise.all(frames.map(blob => createImageBitmap(blob)));
+    const time = Math.max(0, Date.now() / 1000 - data.startedAt);
+    snapshots.push({time, images});
+    while (snapshots[0].time < time - 60) snapshots.shift().images.forEach(image => image.close());
+  } catch (error) { /* video can be unavailable during startup */ }
+  finally { capturing = false; }
+}, 250);
+
+/* ---------- helpers ---------- */
+function lastValue(arr, i = 1) { for (let k = arr.length - 1; k >= 0; k--) if (arr[k][i] != null) return arr[k][i]; return null; }
+function valueAt(arr, t, i = 1) {          // step lookup: last sample at or before t
+  let lo = 0, hi = arr.length - 1, best = null;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (arr[m][0] <= t) { best = arr[m][i]; lo = m + 1; } else hi = m - 1; }
+  return best;
+}
+function rollingMean(arr, span) {
+  const out = []; let sum = 0, j = 0;
+  for (let k = 0; k < arr.length; k++) {
+    sum += arr[k][1];
+    while (arr[k][0] - arr[j][0] >= span) { sum -= arr[j][1]; j++; }
+    out.push([arr[k][0], sum / (k - j + 1)]);
+  }
+  return out;
+}
+const fmt = (v, d = 2) => v == null || !isFinite(v) ? '–' : v.toFixed(d);
+function niceTicks(lo, hi, n = 4) {
+  const span = hi - lo || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => s >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+
+/* ---------- charts ---------- */
+const charts = {};
+function setupChart(id, spec) {
+  const canvas = document.getElementById(id), card = canvas.parentElement;
+  const tip = document.createElement('div'); tip.className = 'tip'; card.appendChild(tip);
+  const ch = { canvas, tip, spec, hoverT: null, geom: null };
+  canvas.addEventListener('pointermove', (e) => {
+    const r = canvas.getBoundingClientRect(); const g = ch.geom; if (!g) return;
+    const x = e.clientX - r.left;
+    if (x < g.left || x > g.right) { ch.hoverT = null; } else { ch.hoverT = g.x0 + (x - g.left) / (g.right - g.left) * (g.x1 - g.x0); }
+    renderChart(ch);
+  });
+  canvas.addEventListener('pointerleave', () => { ch.hoverT = null; renderChart(ch); });
+  charts[id] = ch;
+}
+
+function renderChart(ch) {
+  const { canvas, spec, tip } = ch;
+  const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+  if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) { canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); }
+  const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const tEnd = playhead ?? previewEnd();
+  const series = spec.series().map(s => ({...s, data: s.data.filter(point => point[0] <= tEnd)}));
+  const x0 = 0, x1 = Math.max(tEnd, 1);
+  let lo = spec.yMin ?? Infinity, hi = spec.yMax ?? -Infinity;
+  for (const s of series) for (const p of s.data) if (p[0] >= x0 && p[1] != null) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
+  for (const r of spec.refs ? spec.refs() : []) { lo = Math.min(lo, r.y); hi = Math.max(hi, r.y); }
+  if (!isFinite(lo)) { lo = 0; hi = 1; }
+  if (hi - lo < 1e-6) hi = lo + 1;
+  const ticks = niceTicks(lo, hi); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+  const left = 44, right = W - 10, top = 8, bottom = H - 24;
+  const X = t => left + (t - x0) / (x1 - x0) * (right - left);
+  const Y = v => bottom - (v - lo) / (hi - lo) * (bottom - top);
+  ch.geom = { left, right, x0, x1 };
+
+  // grid + axes (recessive)
+  ctx.font = '11px system-ui, sans-serif'; ctx.fillStyle = css('--text-muted'); ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (const v of ticks) { const y = Math.round(Y(v)) + .5; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke(); ctx.fillText(+v.toFixed(2), left - 6, y); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (const t of niceTicks(x0, x1, 6)) if (t >= x0 && t <= x1) ctx.fillText(`${t} s`, X(t), bottom + 6);
+  if (lo < 0 && hi > 0) { ctx.strokeStyle = css('--reference'); ctx.beginPath(); ctx.moveTo(left, Math.round(Y(0)) + .5); ctx.lineTo(right, Math.round(Y(0)) + .5); ctx.stroke(); }
+
+  ctx.save(); ctx.beginPath(); ctx.rect(left, top - 2, right - left, bottom - top + 4); ctx.clip();
+  for (const r of spec.refs ? spec.refs() : []) {
+    ctx.strokeStyle = css(r.color); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(left, Y(r.y)); ctx.lineTo(right, Y(r.y)); ctx.stroke(); ctx.setLineDash([]);
+  }
+  for (const s of series) {
+    const pts = s.data.filter(p => p[0] >= x0 - 1 && p[1] != null);
+    if (!pts.length) continue;
+    ctx.beginPath();
+    pts.forEach((p, k) => {
+      const x = X(p[0]), y = Y(p[1]);
+      if (k === 0) ctx.moveTo(x, y);
+      else if (s.step) { ctx.lineTo(x, Y(pts[k - 1][1])); ctx.lineTo(x, y); }
+      else ctx.lineTo(x, y);
+    });
+    if (s.step) ctx.lineTo(X(pts[pts.length - 1][0] + (s.stepWidth || 0)), Y(pts[pts.length - 1][1]));
+    if (s.area) {
+      ctx.save(); const lastX = X(pts[pts.length - 1][0] + (s.stepWidth || 0));
+      ctx.lineTo(lastX, bottom); ctx.lineTo(X(pts[0][0]), bottom); ctx.closePath();
+      ctx.fillStyle = css('--reference-fill'); ctx.fill(); ctx.restore();
+      ctx.beginPath();
+      pts.forEach((p, k) => { const x = X(p[0]), y = Y(p[1]); if (k === 0) ctx.moveTo(x, y); else { if (s.step) ctx.lineTo(x, Y(pts[k - 1][1])); ctx.lineTo(x, y); } });
+      if (s.step) ctx.lineTo(lastX, Y(pts[pts.length - 1][1]));
+    }
+    ctx.strokeStyle = css(s.color); ctx.lineWidth = s.width || 2; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+  ctx.restore();
+
+  // hover: crosshair + tooltip
+  if (ch.hoverT != null) {
+    const t = ch.hoverT, x = Math.round(X(t)) + .5;
+    ctx.strokeStyle = css('--text-muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke();
+    let html = `<div style="color:var(--text-secondary);margin-bottom:3px">t = ${t.toFixed(1)} s</div>`;
+    for (const s of series) {
+      const v = valueAt(s.data, t);
+      if (v != null) { ctx.fillStyle = css(s.color); ctx.beginPath(); ctx.arc(X(t), Y(v), 4, 0, 7); ctx.fill();
+        ctx.strokeStyle = css('--surface-1'); ctx.lineWidth = 2; ctx.stroke(); }
+      html += `<div class="row"><span class="sw" style="--c:var(${s.color})"></span>${s.name}<b>${fmt(v, s.digits ?? 2)}${s.unit || ''}</b></div>`;
+    }
+    for (const extra of spec.extra ? spec.extra(t) : []) html += `<div class="row"><span class="sw" style="--c:transparent"></span>${extra[0]}<b>${extra[1]}</b></div>`;
+    tip.innerHTML = html; tip.style.display = 'block';
+    const card = canvas.parentElement, tw = tip.offsetWidth;
+    const cx = canvas.offsetLeft + X(t);
+    tip.style.left = (cx + 14 + tw > card.clientWidth ? cx - tw - 14 : cx + 14) + 'px';
+    tip.style.top = (canvas.offsetTop + 10) + 'px';
+  } else tip.style.display = 'none';
+}
+
+const plotView = document.getElementById('plot-view');
+const isRaw = () => plotView.value === 'raw';
+const plotValues = points => isRaw() ? points : rollingMean(points, 1.0);
+plotView.addEventListener('change', render);
+
+setupChart('c-rate', {
+  yMin: 0,
+  series: () => [
+    { name: 'Capacity', data: plotValues(data.capacity), color: '--reference', step: isRaw(), stepWidth: isRaw() ? 0.1 : 0, area: true, width: 1.5, unit: ' Mbps' },
+    { name: 'Encoder target', data: plotValues(data.decisions.map(d => [d[0], d[1]])), color: '--series-1', step: isRaw(), stepWidth: isRaw() ? 0.1 : 0, unit: ' Mbps' },
+    { name: 'Received', data: plotValues(data.decisions.filter(d => Number.isFinite(d[2])).map(d => [d[0], d[2]])), color: '--series-2', unit: ' Mbps' },
+  ],
+});
+setupChart('c-ssim', {
+  yMin: 0,
+  yMax: 1,
+  series: () => [
+    { name: 'Similarity index', data: plotValues(data.quality), color: '--series-2', digits: 3 },
+  ],
+});
+setupChart('c-delay', {
+  yMin: 0,
+  refs: () => [{ y: data.deadline, color: '--reference' }],
+  series: () => [
+    { name: 'Frame delay', data: plotValues(data.decisions.filter(d => Number.isFinite(d[3])).map(d => [d[0], d[3]])), color: '--series-1', digits: 1, unit: ' ms' },
+  ],
+  extra: (t) => { const m = valueAt(data.decisions, t, 4); return [['Missed frames', m == null ? '–' : `${(100 * m).toFixed(0)} %`]]; },
+});
+
+/* ---------- tiles + table ---------- */
+function render() {
+  const shown = playhead ?? previewEnd();
+  const D = data.decisions.filter(d => d[0] <= shown);
+  const R = data.rewards.filter(r => r[0] <= shown);
+  const setVal = (id, v, unit) => { document.getElementById(id).innerHTML = v + (unit ? `<span class="unit">${unit}</span>` : ''); };
+  setVal('t-cap', fmt(valueAt(data.capacity, shown), 1), 'Mbps');
+  setVal('t-bit', fmt(lastValue(D, 1), 1), 'Mbps');
+  setVal('t-recv', fmt(lastValue(D, 2), 1), 'Mbps');
+  const mean = a => a.length ? a.reduce((s, r) => s + r[1], 0) / a.length : null;
+  setVal('t-ssim', fmt(mean(data.quality.filter(([t]) => t <= shown)), 3));
+  setVal('t-rall', fmt(mean(R), 3));
+  const misses = D.filter(d => d[4] != null);
+  setVal('t-miss', fmt(misses.length ? 100 * misses.reduce((s, d) => s + d[4], 0) / misses.length : null, 1), '%');
+  for (const ch of Object.values(charts)) renderChart(ch);
+  const rows = D.slice(-20).reverse().map(d => {
+    const exact = R.find(x => Math.abs(x[0] - d[0]) < 0.02);
+    return `<tr><td>${d[0].toFixed(1)}</td><td>${fmt(valueAt(data.capacity, d[0]), 1)}</td><td>${fmt(d[1], 1)}</td><td>${fmt(d[2], 1)}</td>` +
+      `<td>${fmt(d[3], 1)}</td><td>${d[4] == null ? '–' : (100 * d[4]).toFixed(0) + ' %'}</td><td>${exact ? exact[1].toFixed(3) : 'pending'}</td></tr>`;
+  }).join('');
+  document.getElementById('table').innerHTML = rows;
+}
+
+window.addEventListener('resize', () => render());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render());
+</script>
+</body>
+</html>

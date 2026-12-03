@@ -1,0 +1,5 @@
+emulating lg50_04.txt: 927 x 0.100 s, mean 15.51 Mbps, queue 300 ms, radio delay/loss: packets
+  radio: mean delay 8.1 ms, mean loss 0.20 %
+  sender -> :6000 (video), :6005 (probes); receiver at 127.0.0.1:1234/5005
+
+emulator stopped

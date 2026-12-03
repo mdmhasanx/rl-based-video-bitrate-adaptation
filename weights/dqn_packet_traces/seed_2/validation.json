@@ -1,0 +1,50 @@
+[
+  {
+    "steps": 25000,
+    "reward_per_decision": 0.48576185582080067
+  },
+  {
+    "steps": 50000,
+    "reward_per_decision": 0.45811917938718827
+  },
+  {
+    "steps": 75000,
+    "reward_per_decision": 0.46101719346733
+  },
+  {
+    "steps": 100000,
+    "reward_per_decision": 0.4673617403213264
+  },
+  {
+    "steps": 125000,
+    "reward_per_decision": 0.3873905271092998
+  },
+  {
+    "steps": 150000,
+    "reward_per_decision": 0.507498076088998
+  },
+  {
+    "steps": 175000,
+    "reward_per_decision": 0.4956774049085081
+  },
+  {
+    "steps": 200000,
+    "reward_per_decision": 0.48855703062487327
+  },
+  {
+    "steps": 225000,
+    "reward_per_decision": 0.4958295903927694
+  },
+  {
+    "steps": 250000,
+    "reward_per_decision": 0.5023090032062749
+  },
+  {
+    "steps": 275000,
+    "reward_per_decision": 0.5065166306221637
+  },
+  {
+    "steps": 300000,
+    "reward_per_decision": 0.4780323892824244
+  }
+]

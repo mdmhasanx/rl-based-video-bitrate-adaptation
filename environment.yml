@@ -1,0 +1,16 @@
+name: ee5280-v4
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - ipykernel
+  - pygobject
+  - gstreamer=1.28
+  - gst-plugins-base=1.28
+  - gst-plugins-good=1.28
+  - gst-plugins-bad=1.28
+  - gst-plugins-ugly=1.28
+  - gst-libav=1.28
+  - pip:
+      - -r requirements.txt

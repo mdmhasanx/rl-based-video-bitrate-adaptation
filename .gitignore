@@ -1,0 +1,10 @@
+.venv/
+.v4-runtime/
+__pycache__/
+.ipynb_checkpoints/
+testbed_runs/
+emulator_log.csv
+.DS_Store
+
+/capture4k_30fps_Aug_07_2026.mkv
+/bitrate-comparison.mp4
