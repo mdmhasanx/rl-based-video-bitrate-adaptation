@@ -4,7 +4,7 @@ An EE 5280 project on live video over a time-varying wireless link. A DQN select
 
 ## Demo
 
-[![Watch the bitrate comparison on Google Drive](https://drive.google.com/thumbnail?id=13SlQmWVXipQy3nNZE1hTsbCKM48uxqLQ&sz=w800)](https://drive.google.com/file/d/13SlQmWVXipQy3nNZE1hTsbCKM48uxqLQ/view?usp=sharing)
+https://github.com/user-attachments/assets/92f449e6-ac72-4734-8820-62c2face2162
 
 [Watch the demo presentation on Google Drive](https://drive.google.com/file/d/13SlQmWVXipQy3nNZE1hTsbCKM48uxqLQ/view?usp=sharing). It compares the received video at fixed 2 Mbps, fixed 16 Mbps, and with DQN on the same 20-second capacity trace.
 
