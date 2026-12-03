@@ -19,8 +19,6 @@ conda env create --prefix ./.venv -f environment.yml
 - **Evaluate saved models.** Open [main.ipynb](main.ipynb), select `.venv/bin/python` as the kernel, and run with `TRAIN_FROM_SCRATCH = False`. The default loads the seven-action DQN and compares it with fixed bitrates and the capacity-aware oracle on 34 held-out traces. The notebook also includes sensitivity and state-ablation results.
 - **Run the live testbed.** Download the [source clip](https://drive.google.com/file/d/1bRtfWfwv1_iYVefFPNzFnV_EJuNdsdMV/view?usp=sharing) as `capture4k_30fps_Aug_07_2026.mkv` and place it in the repository root. Run `bash start_monitor.sh`, then open [localhost:8050](http://localhost:8050/). Choose a controller and the **20 s comparison baseline**. The dashboard shows the encoder target, deadline misses, and SSIM for matched sender and receiver frames.
 
-The notebook and testbed were verified on macOS. Linux and WSL have yet to be tested.
-
 ## Example result
 
 ![On held-out trace lg50_04, the DQN and oracle lower the selected bitrate when link capacity drops, while the fixed encoders keep their targets.](results/dqn_100ms_long/seed_0/figures/lg50_04-frames5280/adaptation_full.png)
