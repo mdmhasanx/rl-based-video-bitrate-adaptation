@@ -1,4 +1,4 @@
-# EE 5280 | RL-Based Video Bitrate Adaptation
+# RL Based Video Bitrate Adaptation
 
 A Deep Q-Network (DQN) selects the encoder bitrate for live video over a time-varying wireless link. Every 100 ms it uses sender queue measurements and receiver feedback to balance video bitrate, on-time delivery, and switching. Link capacity is visible to the dashboard and the capacity-aware oracle.
 
@@ -14,7 +14,7 @@ conda env create --prefix ./.venv -f environment.yml
 
 **Evaluate a saved model.** Open [main.ipynb](main.ipynb) in VS Code and select `.venv/bin/python` as the kernel. Run the notebook with `TRAIN_FROM_SCRATCH = False`. It loads the seven-action checkpoint by default and evaluates it on all 34 held-out traces. The notebook also includes the saved four-action sensitivity and state-ablation results.
 
-**Run the live demo.** Download `capture4k_30fps_Aug_07_2026.mkv` from the team’s shared Google Drive and place it in the repository root. The Drive link will be added here once it is available. The notebook can run without the clip.
+**Run the live demo.** Download `capture4k_30fps_Aug_07_2026.mkv` from [Google Drive](https://drive.google.com/file/d/13SlQmWVXipQy3nNZE1hTsbCKM48uxqLQ/view?usp=sharing) and place it in the repository root. The notebook can run without the clip.
 
 ```bash
 bash start_monitor.sh
