@@ -1,0 +1,10 @@
+{
+  "experiment": "sensitivity_v1_deadline_200ms",
+  "seed": 0,
+  "deadline_ms": 200.0,
+  "operation": "training",
+  "training_or_loading_seconds": 909.7683863499988,
+  "evaluation_seconds": 85.98129991599853,
+  "total_seconds": 995.7496862659973,
+  "checkpoint": "/content/drive/MyDrive/EE5280_Project/weights/sensitivity_v1_deadline_200ms/seed_0/best.zip"
+}

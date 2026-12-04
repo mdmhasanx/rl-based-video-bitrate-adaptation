@@ -1,0 +1,382 @@
+{
+  "Rate rule": {
+    "best": {
+      "safety": 1.1,
+      "hold": 5,
+      "age_fraction": 0.5
+    },
+    "best_validation_reward": 0.7451441627614919,
+    "trials": [
+      {
+        "params": {
+          "safety": 0.9,
+          "hold": 2,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7340191396617618
+      },
+      {
+        "params": {
+          "safety": 0.9,
+          "hold": 2,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.610931450573574
+      },
+      {
+        "params": {
+          "safety": 0.9,
+          "hold": 5,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7418401431593393
+      },
+      {
+        "params": {
+          "safety": 0.9,
+          "hold": 5,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.6608122117338583
+      },
+      {
+        "params": {
+          "safety": 0.9,
+          "hold": 10,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7411647270617514
+      },
+      {
+        "params": {
+          "safety": 0.9,
+          "hold": 10,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.6862616366441538
+      },
+      {
+        "params": {
+          "safety": 1.0,
+          "hold": 2,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7389789276154906
+      },
+      {
+        "params": {
+          "safety": 1.0,
+          "hold": 2,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.6154871221729676
+      },
+      {
+        "params": {
+          "safety": 1.0,
+          "hold": 5,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7449686301828109
+      },
+      {
+        "params": {
+          "safety": 1.0,
+          "hold": 5,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.6610918870343144
+      },
+      {
+        "params": {
+          "safety": 1.0,
+          "hold": 10,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7423920935912278
+      },
+      {
+        "params": {
+          "safety": 1.0,
+          "hold": 10,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.6856263118850634
+      },
+      {
+        "params": {
+          "safety": 1.1,
+          "hold": 2,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7381276950621549
+      },
+      {
+        "params": {
+          "safety": 1.1,
+          "hold": 2,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.613785995515268
+      },
+      {
+        "params": {
+          "safety": 1.1,
+          "hold": 5,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7451441627614919
+      },
+      {
+        "params": {
+          "safety": 1.1,
+          "hold": 5,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.6602438623812008
+      },
+      {
+        "params": {
+          "safety": 1.1,
+          "hold": 10,
+          "age_fraction": 0.5
+        },
+        "validation_reward": 0.7434491092388781
+      },
+      {
+        "params": {
+          "safety": 1.1,
+          "hold": 10,
+          "age_fraction": 0.7
+        },
+        "validation_reward": 0.6859930439562849
+      }
+    ]
+  },
+  "Delay rule": {
+    "best": {
+      "low": 0.2,
+      "high": 0.6,
+      "hold": 1
+    },
+    "best_validation_reward": 0.7903363931037222,
+    "trials": [
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.4,
+          "hold": 1
+        },
+        "validation_reward": 0.6783016049613713
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.4,
+          "hold": 2
+        },
+        "validation_reward": 0.6777360100476091
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.4,
+          "hold": 5
+        },
+        "validation_reward": 0.6764940576958244
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.6,
+          "hold": 1
+        },
+        "validation_reward": 0.6771547487472617
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.6,
+          "hold": 2
+        },
+        "validation_reward": 0.6769981754102149
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.6,
+          "hold": 5
+        },
+        "validation_reward": 0.6756855158742743
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.8,
+          "hold": 1
+        },
+        "validation_reward": 0.6760056333531632
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.8,
+          "hold": 2
+        },
+        "validation_reward": 0.675864469222794
+      },
+      {
+        "params": {
+          "low": 0.1,
+          "high": 0.8,
+          "hold": 5
+        },
+        "validation_reward": 0.6745179469678544
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.4,
+          "hold": 1
+        },
+        "validation_reward": 0.7874891605744296
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.4,
+          "hold": 2
+        },
+        "validation_reward": 0.7819730446521599
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.4,
+          "hold": 5
+        },
+        "validation_reward": 0.7728519725770369
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.6,
+          "hold": 1
+        },
+        "validation_reward": 0.7903363931037222
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.6,
+          "hold": 2
+        },
+        "validation_reward": 0.7851505774466692
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.6,
+          "hold": 5
+        },
+        "validation_reward": 0.7774104474238812
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.8,
+          "hold": 1
+        },
+        "validation_reward": 0.762724866619162
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.8,
+          "hold": 2
+        },
+        "validation_reward": 0.762932555758266
+      },
+      {
+        "params": {
+          "low": 0.2,
+          "high": 0.8,
+          "hold": 5
+        },
+        "validation_reward": 0.7624666742008205
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.4,
+          "hold": 1
+        },
+        "validation_reward": 0.742407029244999
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.4,
+          "hold": 2
+        },
+        "validation_reward": 0.7400435174140748
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.4,
+          "hold": 5
+        },
+        "validation_reward": 0.7380931523706243
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.6,
+          "hold": 1
+        },
+        "validation_reward": 0.7390872414123197
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.6,
+          "hold": 2
+        },
+        "validation_reward": 0.7393956106778017
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.6,
+          "hold": 5
+        },
+        "validation_reward": 0.7404402282765178
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.8,
+          "hold": 1
+        },
+        "validation_reward": 0.6299893046699943
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.8,
+          "hold": 2
+        },
+        "validation_reward": 0.6527663715594514
+      },
+      {
+        "params": {
+          "low": 0.3,
+          "high": 0.8,
+          "hold": 5
+        },
+        "validation_reward": 0.6838202955110966
+      }
+    ]
+  }
+}

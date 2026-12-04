@@ -1,0 +1,10 @@
+{
+  "experiment": "ablation_v1_no_delay_feedback",
+  "seed": 0,
+  "deadline_ms": 100.0,
+  "operation": "training",
+  "training_or_loading_seconds": 910.8620190549991,
+  "evaluation_seconds": 84.32994000300096,
+  "total_seconds": 995.1919590580001,
+  "checkpoint": "/content/drive/MyDrive/EE5280_Project/weights/ablation_v1_no_delay_feedback/seed_0/best.zip"
+}

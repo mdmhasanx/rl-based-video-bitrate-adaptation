@@ -1,0 +1,352 @@
+[
+  {
+    "episode": 1,
+    "training_step": 6000,
+    "decisions": 6000,
+    "total_reward": 691.9722173259933,
+    "reward_per_decision": 0.11532870288766554
+  },
+  {
+    "episode": 2,
+    "training_step": 12000,
+    "decisions": 6000,
+    "total_reward": 636.3062458004891,
+    "reward_per_decision": 0.1060510409667482
+  },
+  {
+    "episode": 3,
+    "training_step": 18000,
+    "decisions": 6000,
+    "total_reward": -480.7339656245895,
+    "reward_per_decision": -0.08012232760409825
+  },
+  {
+    "episode": 4,
+    "training_step": 24000,
+    "decisions": 6000,
+    "total_reward": 2750.46830214329,
+    "reward_per_decision": 0.45841138369054835
+  },
+  {
+    "episode": 5,
+    "training_step": 30000,
+    "decisions": 6000,
+    "total_reward": 1442.5048112855752,
+    "reward_per_decision": 0.24041746854759588
+  },
+  {
+    "episode": 6,
+    "training_step": 36000,
+    "decisions": 6000,
+    "total_reward": 1786.104332763341,
+    "reward_per_decision": 0.2976840554605568
+  },
+  {
+    "episode": 7,
+    "training_step": 42000,
+    "decisions": 6000,
+    "total_reward": 2531.848420539444,
+    "reward_per_decision": 0.421974736756574
+  },
+  {
+    "episode": 8,
+    "training_step": 48000,
+    "decisions": 6000,
+    "total_reward": 2015.7440145303206,
+    "reward_per_decision": 0.33595733575505343
+  },
+  {
+    "episode": 9,
+    "training_step": 54000,
+    "decisions": 6000,
+    "total_reward": 2006.6821499980188,
+    "reward_per_decision": 0.3344470249996698
+  },
+  {
+    "episode": 10,
+    "training_step": 60000,
+    "decisions": 6000,
+    "total_reward": 1889.084808298474,
+    "reward_per_decision": 0.31484746804974567
+  },
+  {
+    "episode": 11,
+    "training_step": 66000,
+    "decisions": 6000,
+    "total_reward": 2129.15377818428,
+    "reward_per_decision": 0.3548589630307133
+  },
+  {
+    "episode": 12,
+    "training_step": 72000,
+    "decisions": 6000,
+    "total_reward": 2160.5466723634718,
+    "reward_per_decision": 0.36009111206057864
+  },
+  {
+    "episode": 13,
+    "training_step": 78000,
+    "decisions": 6000,
+    "total_reward": 2755.836982926368,
+    "reward_per_decision": 0.4593061638210613
+  },
+  {
+    "episode": 14,
+    "training_step": 84000,
+    "decisions": 6000,
+    "total_reward": 4318.021769798448,
+    "reward_per_decision": 0.719670294966408
+  },
+  {
+    "episode": 15,
+    "training_step": 90000,
+    "decisions": 6000,
+    "total_reward": 3782.034050681791,
+    "reward_per_decision": 0.6303390084469652
+  },
+  {
+    "episode": 16,
+    "training_step": 96000,
+    "decisions": 6000,
+    "total_reward": 1961.2507907679949,
+    "reward_per_decision": 0.3268751317946658
+  },
+  {
+    "episode": 17,
+    "training_step": 102000,
+    "decisions": 6000,
+    "total_reward": 3552.1008884199423,
+    "reward_per_decision": 0.592016814736657
+  },
+  {
+    "episode": 18,
+    "training_step": 108000,
+    "decisions": 6000,
+    "total_reward": 3781.4667359117266,
+    "reward_per_decision": 0.6302444559852878
+  },
+  {
+    "episode": 19,
+    "training_step": 114000,
+    "decisions": 6000,
+    "total_reward": 4111.79690622436,
+    "reward_per_decision": 0.6852994843707266
+  },
+  {
+    "episode": 20,
+    "training_step": 120000,
+    "decisions": 6000,
+    "total_reward": 4526.572993738587,
+    "reward_per_decision": 0.7544288322897644
+  },
+  {
+    "episode": 21,
+    "training_step": 126000,
+    "decisions": 6000,
+    "total_reward": 4771.287236620722,
+    "reward_per_decision": 0.795214539436787
+  },
+  {
+    "episode": 22,
+    "training_step": 132000,
+    "decisions": 6000,
+    "total_reward": 3291.2699856204094,
+    "reward_per_decision": 0.5485449976034016
+  },
+  {
+    "episode": 23,
+    "training_step": 138000,
+    "decisions": 6000,
+    "total_reward": 3923.645760232823,
+    "reward_per_decision": 0.6539409600388038
+  },
+  {
+    "episode": 24,
+    "training_step": 144000,
+    "decisions": 6000,
+    "total_reward": 3699.2095948484593,
+    "reward_per_decision": 0.6165349324747432
+  },
+  {
+    "episode": 25,
+    "training_step": 150000,
+    "decisions": 6000,
+    "total_reward": 4529.685768315765,
+    "reward_per_decision": 0.7549476280526275
+  },
+  {
+    "episode": 26,
+    "training_step": 156000,
+    "decisions": 6000,
+    "total_reward": 3891.1430764106017,
+    "reward_per_decision": 0.6485238460684336
+  },
+  {
+    "episode": 27,
+    "training_step": 162000,
+    "decisions": 6000,
+    "total_reward": 5374.408588491912,
+    "reward_per_decision": 0.895734764748652
+  },
+  {
+    "episode": 28,
+    "training_step": 168000,
+    "decisions": 6000,
+    "total_reward": 5191.393964948049,
+    "reward_per_decision": 0.8652323274913415
+  },
+  {
+    "episode": 29,
+    "training_step": 174000,
+    "decisions": 6000,
+    "total_reward": 4767.112565879266,
+    "reward_per_decision": 0.7945187609798777
+  },
+  {
+    "episode": 30,
+    "training_step": 180000,
+    "decisions": 6000,
+    "total_reward": 4517.191602762965,
+    "reward_per_decision": 0.7528652671271608
+  },
+  {
+    "episode": 31,
+    "training_step": 186000,
+    "decisions": 6000,
+    "total_reward": 4055.346391896393,
+    "reward_per_decision": 0.6758910653160655
+  },
+  {
+    "episode": 32,
+    "training_step": 192000,
+    "decisions": 6000,
+    "total_reward": 4231.153846700761,
+    "reward_per_decision": 0.7051923077834602
+  },
+  {
+    "episode": 33,
+    "training_step": 198000,
+    "decisions": 6000,
+    "total_reward": 3553.904051028015,
+    "reward_per_decision": 0.5923173418380026
+  },
+  {
+    "episode": 34,
+    "training_step": 204000,
+    "decisions": 6000,
+    "total_reward": 4420.674699464732,
+    "reward_per_decision": 0.7367791165774553
+  },
+  {
+    "episode": 35,
+    "training_step": 210000,
+    "decisions": 6000,
+    "total_reward": 5287.658751858558,
+    "reward_per_decision": 0.8812764586430931
+  },
+  {
+    "episode": 36,
+    "training_step": 216000,
+    "decisions": 6000,
+    "total_reward": 4475.948199168096,
+    "reward_per_decision": 0.745991366528016
+  },
+  {
+    "episode": 37,
+    "training_step": 222000,
+    "decisions": 6000,
+    "total_reward": 4606.410226006956,
+    "reward_per_decision": 0.7677350376678259
+  },
+  {
+    "episode": 38,
+    "training_step": 228000,
+    "decisions": 6000,
+    "total_reward": 3989.637491124448,
+    "reward_per_decision": 0.6649395818540746
+  },
+  {
+    "episode": 39,
+    "training_step": 234000,
+    "decisions": 6000,
+    "total_reward": 2858.7175965568294,
+    "reward_per_decision": 0.4764529327594716
+  },
+  {
+    "episode": 40,
+    "training_step": 240000,
+    "decisions": 6000,
+    "total_reward": 4744.782636505846,
+    "reward_per_decision": 0.7907971060843078
+  },
+  {
+    "episode": 41,
+    "training_step": 246000,
+    "decisions": 6000,
+    "total_reward": 5310.746429463854,
+    "reward_per_decision": 0.8851244049106424
+  },
+  {
+    "episode": 42,
+    "training_step": 252000,
+    "decisions": 6000,
+    "total_reward": 4519.029369201273,
+    "reward_per_decision": 0.7531715615335455
+  },
+  {
+    "episode": 43,
+    "training_step": 258000,
+    "decisions": 6000,
+    "total_reward": 3553.3447986475294,
+    "reward_per_decision": 0.5922241331079215
+  },
+  {
+    "episode": 44,
+    "training_step": 264000,
+    "decisions": 6000,
+    "total_reward": 3816.9952977085227,
+    "reward_per_decision": 0.6361658829514204
+  },
+  {
+    "episode": 45,
+    "training_step": 270000,
+    "decisions": 6000,
+    "total_reward": 4244.46991869129,
+    "reward_per_decision": 0.707411653115215
+  },
+  {
+    "episode": 46,
+    "training_step": 276000,
+    "decisions": 6000,
+    "total_reward": 4626.881803457571,
+    "reward_per_decision": 0.7711469672429284
+  },
+  {
+    "episode": 47,
+    "training_step": 282000,
+    "decisions": 6000,
+    "total_reward": 3942.7756091544475,
+    "reward_per_decision": 0.6571292681924079
+  },
+  {
+    "episode": 48,
+    "training_step": 288000,
+    "decisions": 6000,
+    "total_reward": 4369.427386646803,
+    "reward_per_decision": 0.7282378977744671
+  },
+  {
+    "episode": 49,
+    "training_step": 294000,
+    "decisions": 6000,
+    "total_reward": 5038.996842634438,
+    "reward_per_decision": 0.8398328071057396
+  },
+  {
+    "episode": 50,
+    "training_step": 300000,
+    "decisions": 6000,
+    "total_reward": 5266.419480061241,
+    "reward_per_decision": 0.8777365800102069
+  }
+]

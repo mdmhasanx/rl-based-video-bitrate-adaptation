@@ -1,0 +1,1 @@
+Existing 200,000-step training run. Legacy pending collector omitted during checkpoint repackaging. Policy weights unchanged.

@@ -1,0 +1,10 @@
+{
+  "experiment": "ablation_v1_latest_interval_only",
+  "seed": 0,
+  "deadline_ms": 100.0,
+  "operation": "training",
+  "training_or_loading_seconds": 868.6841769599996,
+  "evaluation_seconds": 84.80505933800305,
+  "total_seconds": 953.4892362980027,
+  "checkpoint": "/content/drive/MyDrive/EE5280_Project/weights/ablation_v1_latest_interval_only/seed_0/best.zip"
+}

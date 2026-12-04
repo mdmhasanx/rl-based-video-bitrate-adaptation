@@ -1,0 +1,370 @@
+[
+  {
+    "mean_reward_per_decision": 0.6659540721344287,
+    "mean_drop_fraction": 0.0008688783570300155,
+    "mean_switches_per_second": 1.0513534811413967,
+    "runs": [
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.49979802125817346,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.009950248756218905
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.49979802125817346,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.009950248756218905
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.49979802125817346,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.009950248756218905
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.6648267395442341,
+        "drop_fraction": 0.003475513428120025,
+        "switches_per_second": 4.0947867298578196
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.6608723913208007,
+        "drop_fraction": 0.004739336492891044,
+        "switches_per_second": 4.303317535545023
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.668977202880065,
+        "drop_fraction": 0.002211690363349117,
+        "switches_per_second": 4.132701421800948
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.49980759371039274,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.009478672985781991
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.49980759371039274,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.009478672985781991
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.49980759371039274,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.009478672985781991
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.9993185623207821,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.00904977375565611
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.9993185623207821,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.00904977375565611
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.9993185623207821,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.00904977375565611
+      }
+    ],
+    "steps": 50000
+  },
+  {
+    "mean_reward_per_decision": 0.6614742852250025,
+    "mean_drop_fraction": 0.0009478672985781996,
+    "mean_switches_per_second": 1.1467407232670683,
+    "runs": [
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.6476186203073716,
+        "drop_fraction": 0.0037914691943128354,
+        "switches_per_second": 4.578199052132701
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.6449508224345785,
+        "drop_fraction": 0.004107424960505535,
+        "switches_per_second": 4.436018957345971
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.6474265436050077,
+        "drop_fraction": 0.003475513428120025,
+        "switches_per_second": 4.701421800947867
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.999502262443439,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.00904977375565611
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.9990965869548168,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.9990965869548168,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      }
+    ],
+    "steps": 100000
+  },
+  {
+    "mean_reward_per_decision": 0.662614451171512,
+    "mean_drop_fraction": 0.003984946253461491,
+    "mean_switches_per_second": 1.3525478054602713,
+    "runs": [
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.4969760417035212,
+        "drop_fraction": 0.001326699834162559,
+        "switches_per_second": 0.05970149253731343
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.49859781758510835,
+        "drop_fraction": 0.0006633499170812795,
+        "switches_per_second": 0.03980099502487562
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.49929890879255423,
+        "drop_fraction": 0.00033167495854058426,
+        "switches_per_second": 0.01990049751243781
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.6544352369820531,
+        "drop_fraction": 0.013902053712480211,
+        "switches_per_second": 5.194312796208531
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.6576100585002391,
+        "drop_fraction": 0.012954186413902002,
+        "switches_per_second": 5.1753554502369665
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.661081206751781,
+        "drop_fraction": 0.011374407582938395,
+        "switches_per_second": 5.1753554502369665
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.4962020013773753,
+        "drop_fraction": 0.0018957345971564177,
+        "switches_per_second": 0.13270142180094788
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.49173613861874754,
+        "drop_fraction": 0.004107424960505535,
+        "switches_per_second": 0.2843601895734597
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.49753772964938103,
+        "drop_fraction": 0.0012638230647709081,
+        "switches_per_second": 0.0947867298578199
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.9992994246991278,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.9992994246991278,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.9992994246991278,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      }
+    ],
+    "steps": 150000
+  },
+  {
+    "mean_reward_per_decision": 0.6676778038178891,
+    "mean_drop_fraction": 0.0008688783570300248,
+    "mean_switches_per_second": 1.0874632755034204,
+    "runs": [
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_00_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.6710119426812687,
+        "drop_fraction": 0.0037914691943128354,
+        "switches_per_second": 4.388625592417061
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.67040508914761,
+        "drop_fraction": 0.0037914691943128354,
+        "switches_per_second": 4.2274881516587675
+      },
+      {
+        "trace": "packet_traces/lg25_02_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.6728183398884073,
+        "drop_fraction": 0.0028436018957346265,
+        "switches_per_second": 4.37914691943128
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/lg25_03_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.5,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.0
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9100,
+        "reward_per_decision": 0.9992994246991278,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9101,
+        "reward_per_decision": 0.9992994246991278,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      },
+      {
+        "trace": "packet_traces/res_100ms_t01_bins.csv",
+        "frame_seed": 9102,
+        "reward_per_decision": 0.9992994246991278,
+        "drop_fraction": 0.0,
+        "switches_per_second": 0.01809954751131222
+      }
+    ],
+    "steps": 200000
+  }
+]

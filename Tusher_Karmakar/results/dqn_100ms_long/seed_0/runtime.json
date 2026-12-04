@@ -1,0 +1,10 @@
+{
+  "experiment": "dqn_100ms_long",
+  "seed": 0,
+  "deadline_ms": 100.0,
+  "operation": "loading",
+  "training_or_loading_seconds": 0.047512088996882085,
+  "evaluation_seconds": 91.08153829500225,
+  "total_seconds": 91.12905038399913,
+  "checkpoint": "/content/drive/MyDrive/EE5280_Project/weights/dqn_100ms_long/seed_0/best.zip"
+}
