@@ -23,7 +23,7 @@ conda env create --prefix ./.venv -f environment.yml
 
 Mean results on five held-out traces with varying capacity and a 100 ms frame deadline.
 
-![Mean reward per decision for all six controllers on varying-capacity traces](results/tusher/study/report/fig_main_varying.png)
+![Mean reward per decision for all six controllers on varying-capacity traces](results/tusher/study/report/fig_main_varying.svg)
 
 | Controller | Reward/decision | Misses (%) | Drops/trace | Target (Mbps) | Switches/s |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -34,7 +34,7 @@ Mean results on five held-out traces with varying capacity and a 100 ms frame de
 | DQN | 0.867 | 0.24 | 6.60 | 12.75 | 1.39 |
 | Capacity-aware oracle | 0.873 | 0.21 | 5.60 | 12.87 | 1.52 |
 
-*DQN is averaged over three training seeds. Its reward standard deviation is 0.001. The figure shows ±1 standard deviation for DQN. All controllers use the same evaluation frame seed.* [Vector figure](results/tusher/study/report/fig_main_varying.svg)
+*DQN is averaged over three training seeds. Its reward standard deviation is 0.001. The figure shows ±1 standard deviation for DQN. All controllers use the same evaluation frame seed.*
 
 DQN earned higher reward than both feedback rules. The delay rule switched less often and had slightly fewer deadline misses than DQN. The oracle observes current link capacity.
 
