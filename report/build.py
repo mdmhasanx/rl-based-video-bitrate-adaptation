@@ -272,24 +272,48 @@ def _bar_with_err(ax, labels, means, sds, colors):
 
 def fig_main(data, ref_dyn):
     ps = per_seed(data, "varying")
-    labels, means, sds, colors = [], [], [], []
-    for c in ORDER:
-        if c == "DQN":
-            f = ps[(ps["controller"] == "DQN") & (ps["run_key"] == "reference")]
+    labels, means, spreads, colors = [], [], [], []
+    for controller in ORDER:
+        if controller == "DQN":
+            rows = ps[(ps["controller"] == controller) & (ps["run_key"] == "reference")]
         else:
-            f = ps[(ps["controller"] == c) & (ps["dynamics"] == ref_dyn) & ps["run_key"].isna()]
-        if len(f) == 0:
+            rows = ps[(ps["controller"] == controller) & (ps["dynamics"] == ref_dyn)
+                      & ps["run_key"].isna()]
+        if rows.empty:
             continue
-        m, s, _ = stat(f, "reward_per_decision")
-        labels.append(c.replace("Fixed ", "Fixed\n")); means.append(m); sds.append(s); colors.append(COLOR[c])
-    fig, ax = plt.subplots(figsize=(7.5, 3.8))
-    _bar_with_err(ax, labels, means, sds, colors)
-    ax.axhline(0, color=TEXT2, linewidth=0.8)
-    ax.set_ylabel("Reward per decision")
-    ax.set_title("Varying test runs: reward per decision (error bar = std over DQN seeds)", loc="left")
-    fig.tight_layout()
-    fig.savefig(OUT / "fig_main_varying.png", dpi=200)
-    plt.close(fig)
+        mean, spread, count = stat(rows, "reward_per_decision")
+        labels.append("Capacity-aware oracle" if controller == "Oracle" else controller)
+        means.append(mean)
+        spreads.append(spread if count > 1 else 0)
+        colors.append({"DQN": "#0F4D92", "Oracle": "#767676"}.get(controller, "#BFC6CD"))
+
+    with plt.rc_context({"font.family": "DejaVu Sans", "font.size": 10,
+                         "axes.linewidth": 0.8, "svg.fonttype": "none"}):
+        fig, ax = plt.subplots(figsize=(7.2, 3.25), layout="constrained")
+        positions = np.arange(len(labels))
+        ax.barh(positions, means, height=0.58, color=colors, edgecolor="#41464C",
+                linewidth=0.5)
+        for row, (mean, spread) in enumerate(zip(means, spreads)):
+            if spread > 0:
+                ax.errorbar(mean, row, xerr=spread, fmt="none", ecolor="#222222",
+                            capsize=3, linewidth=1)
+            ax.annotate(f"{mean:.3f}".replace("-", "−"), (mean + spread, row),
+                        xytext=(5 if mean >= 0 else -5, 0), textcoords="offset points",
+                        ha="left" if mean >= 0 else "right", va="center")
+        ax.set_yticks(positions, labels)
+        ax.invert_yaxis()
+        ax.set_xlim(-0.26, 1.02)
+        ax.set_xticks([-0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+        ax.tick_params(axis="y", length=0)
+        ax.set_axisbelow(True)
+        ax.grid(False)
+        ax.grid(axis="x", color="#E1E4E7", linewidth=0.6)
+        ax.axvline(0, color="#41464C", linewidth=0.8)
+        ax.spines[["left", "right", "top"]].set_visible(False)
+        ax.set_xlabel("Mean reward per decision")
+        fig.savefig(OUT / "fig_main_varying.png", dpi=300, facecolor="white")
+        fig.savefig(OUT / "fig_main_varying.svg", facecolor="white")
+        plt.close(fig)
 
 
 def fig_variants(data, keys, name, title):

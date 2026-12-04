@@ -21,18 +21,20 @@ conda env create --prefix ./.venv -f environment.yml
 
 ## Results on varying-capacity traces
 
-Tusher’s four-action study compared six controllers on five held-out traces with varying capacity. All controllers used a 100 ms frame deadline. DQN values show mean ± standard deviation across three training seeds. The other controllers used one evaluation frame seed, shared with DQN.
+Mean results on five held-out traces with varying capacity and a 100 ms frame deadline.
 
-![Mean reward per decision for fixed 2 Mbps, fixed 16 Mbps, the rate and delay rules, DQN, and the capacity-aware oracle.](results/tusher/study/report/fig_main_varying.png)
+![Mean reward per decision for all six controllers on varying-capacity traces](results/tusher/study/report/fig_main_varying.png)
 
-| Controller | Reward / decision ↑ | Deadline misses (%) ↓ | Dropped frames / trace ↓ | Mean target (Mbps) | Switches / s ↓ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Fixed 2 Mbps | 0.315 | 0.00 | 0.0 | 2.00 | 0.00 |
-| Fixed 16 Mbps | −0.125 | 37.49 | 1,005.8 | 16.00 | 0.00 |
-| Rate rule | 0.796 | 0.93 | 24.4 | 11.81 | 1.05 |
-| Delay rule | 0.844 | 0.22 | 6.2 | 12.25 | 0.95 |
-| **DQN** | **0.867 ± 0.001** | 0.24 ± 0.07 | 6.6 ± 1.7 | 12.75 ± 0.04 | 1.39 ± 0.07 |
-| Capacity-aware oracle | 0.873 | 0.21 | 5.6 | 12.87 | 1.52 |
+| Controller | Reward/decision | Misses (%) | Drops/trace | Target (Mbps) | Switches/s |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Fixed 2 Mbps | 0.315 | 0.00 | 0.00 | 2.00 | 0.00 |
+| Fixed 16 Mbps | −0.125 | 37.49 | 1005.80 | 16.00 | 0.00 |
+| Rate rule | 0.796 | 0.93 | 24.40 | 11.81 | 1.05 |
+| Delay rule | 0.844 | 0.22 | 6.20 | 12.25 | 0.95 |
+| DQN | 0.867 | 0.24 | 6.60 | 12.75 | 1.39 |
+| Capacity-aware oracle | 0.873 | 0.21 | 5.60 | 12.87 | 1.52 |
+
+*DQN is averaged over three training seeds. Its reward standard deviation is 0.001. The figure shows ±1 standard deviation for DQN. All controllers use the same evaluation frame seed.* [Vector figure](results/tusher/study/report/fig_main_varying.svg)
 
 DQN earned higher reward than both feedback rules. The delay rule switched less often and had slightly fewer deadline misses than DQN. The oracle observes current link capacity.
 
