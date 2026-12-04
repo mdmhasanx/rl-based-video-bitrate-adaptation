@@ -19,11 +19,22 @@ conda env create --prefix ./.venv -f environment.yml
 - **Evaluate saved models.** Open [main.ipynb](main.ipynb), select `.venv/bin/python` as the kernel, and run with `TRAIN_FROM_SCRATCH = False`. The default loads the seven-action DQN and compares it with fixed bitrates and the capacity-aware oracle on 34 held-out traces. The notebook also includes sensitivity and state-ablation results.
 - **Run the live testbed.** Download the [source clip](https://drive.google.com/file/d/1bRtfWfwv1_iYVefFPNzFnV_EJuNdsdMV/view?usp=sharing) as `capture4k_30fps_Aug_07_2026.mkv` and place it in the repository root. Run `bash start_monitor.sh`, then open [localhost:8050](http://localhost:8050/). Choose a controller and the **20 s comparison baseline**. The dashboard shows the encoder target, deadline misses, and SSIM for matched sender and receiver frames.
 
-## Example result
+## Results on varying-capacity traces
 
-![On held-out trace lg50_04, the DQN and oracle lower the selected bitrate when link capacity drops, while the fixed encoders keep their targets.](results/dqn_100ms_long/seed_0/figures/lg50_04-frames5280/adaptation_full.png)
+Tusher’s four-action study compared six controllers on five held-out traces with varying capacity. All controllers used a 100 ms frame deadline. DQN values show mean ± standard deviation across three training seeds. The other controllers used one evaluation frame seed, shared with DQN.
 
-On the held-out trace `lg50_04`, the four-action DQN reduces its target when capacity drops near 52 seconds. The capacity-aware oracle is a comparator that observes current link capacity.
+![Mean reward per decision for fixed 2 Mbps, fixed 16 Mbps, the rate and delay rules, DQN, and the capacity-aware oracle.](results/tusher/study/report/fig_main_varying.png)
+
+| Controller | Reward / decision ↑ | Deadline misses (%) ↓ | Dropped frames / trace ↓ | Mean target (Mbps) | Switches / s ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed 2 Mbps | 0.315 | 0.00 | 0.0 | 2.00 | 0.00 |
+| Fixed 16 Mbps | −0.125 | 37.49 | 1,005.8 | 16.00 | 0.00 |
+| Rate rule | 0.796 | 0.93 | 24.4 | 11.81 | 1.05 |
+| Delay rule | 0.844 | 0.22 | 6.2 | 12.25 | 0.95 |
+| **DQN** | **0.867 ± 0.001** | 0.24 ± 0.07 | 6.6 ± 1.7 | 12.75 ± 0.04 | 1.39 ± 0.07 |
+| Capacity-aware oracle | 0.873 | 0.21 | 5.6 | 12.87 | 1.52 |
+
+DQN earned higher reward than both feedback rules. The delay rule switched less often and had slightly fewer deadline misses than DQN. The oracle observes current link capacity.
 
 ## Comparison study
 
