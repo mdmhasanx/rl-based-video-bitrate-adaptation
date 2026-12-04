@@ -5,7 +5,7 @@ from pathlib import Path
 import time
 
 from train import train, load_model
-from evaluate import evaluate
+from .evaluate import evaluate
 from utils import save_json
 
 

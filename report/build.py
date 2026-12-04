@@ -1,6 +1,6 @@
-"""Build the study report from results/study/.
+"""Build the study report from results/tusher/study/.
 
-Writes results/study/report/:
+Writes results/tusher/study/report/:
     report.md        every table and figure, readable on its own
     tables.tex       the same tables in LaTeX (booktabs), ready for the paper
     all_results.csv  one row per (experiment, seed or baseline, test run)
@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-import study
+from . import study
 from simulator import CapacityTrace
 
 OUT = study.STUDY / "report"
@@ -239,7 +239,7 @@ def runtime_table():
     rows = []
     for key in study.RUNS:
         for seed in study.SEEDS:
-            p = Path("weights") / study.RUNS[key][0] / f"seed_{seed}" / "study_runtime.json"
+            p = study.checkpoint_folder(study.RUNS[key][0], seed) / "study_runtime.json"
             if p.is_file():
                 r = json.loads(p.read_text())
                 rows.append({"key": key, "minutes": r["training_seconds"] / 60, "steps": r["steps"]})
@@ -426,7 +426,7 @@ def build_report():
 
     md = ["# EE 5280 study report", "",
           "Generated automatically by `report.py`. Every number comes from the files in "
-          "`results/study/`. Rerun `run_all()` to refresh.", "",
+          "`results/tusher/study/`. Rerun `run_all()` to refresh.", "",
           "## Status", "",
           f"{int(status['trained'].sum())} of {len(status)} training runs finished.", "",
           "| Run | Seeds finished |", "|---|---:|"]

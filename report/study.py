@@ -1,6 +1,6 @@
 """One-click study: train every missing run, evaluate everything, write the report.
 
-    from study import run_all
+    from report.study import run_all
     run_all()
 
 Everything is resumable. Finished training runs and finished evaluations are
@@ -8,7 +8,7 @@ skipped, so after a Colab disconnect just run the same cell again.
 
 Nothing in the teammates' files is modified. New outputs go to
     weights/<experiment>/seed_<s>/          (new seeds or new experiments only)
-    results/study/                          (all evaluations, tuning, report)
+    results/tusher/study/                          (all evaluations, tuning, report)
 """
 import copy
 import hashlib
@@ -24,8 +24,18 @@ from simulator import CapacityTrace
 
 SEEDS = [0, 1, 2]
 FRAME_SEED = 5280            # same evaluation frame seed as the team's runs
-STUDY = Path("results/study")
+STUDY = Path("results/tusher/study")
 REFERENCE = "dqn_100ms_long"
+SHARED_WEIGHTS = Path("weights")
+STUDY_WEIGHTS = SHARED_WEIGHTS / "tusher"
+
+
+def checkpoint_folder(experiment, seed):
+    relative = Path(experiment) / f"seed_{seed}"
+    shared = SHARED_WEIGHTS / relative
+    if (shared / "best.zip").is_file():
+        return shared
+    return STUDY_WEIGHTS / relative
 
 # key -> (experiment folder, label, environment changes, dqn changes)
 # Seed-0 weights for most of these already exist from the team's Nov 21 runs.
@@ -60,7 +70,7 @@ DELAY_GRID = {"low": [0.1, 0.2, 0.3], "high": [0.4, 0.6, 0.8], "hold": [1, 2, 5]
 
 def base_cfg():
     """The exact settings the team used for dqn_100ms_long."""
-    saved = Path("weights") / REFERENCE / "seed_0" / "settings.json"
+    saved = checkpoint_folder(REFERENCE, 0) / "settings.json"
     if saved.is_file():
         cfg = json.loads(saved.read_text())
     else:  # fall back to the notebook's settings
@@ -84,6 +94,7 @@ def run_cfg(key, seed=0, steps=None):
     cfg = base_cfg()
     cfg["experiment_name"] = experiment
     cfg["seed"] = seed
+    cfg["paths"]["weights"] = checkpoint_folder(experiment, seed).parents[1].as_posix()
     cfg["environment"].update(env_changes)
     cfg["dqn"].update(copy.deepcopy(dqn_changes))
     if steps is not None:  # only for quick tests
@@ -153,7 +164,7 @@ def _row(name, controller, trace, total, metrics, cfg):
 def _episode(trace, controller, cfg, model=None, rule=None):
     """Returns (total reward, metrics, bitrate sequence)."""
     if rule is not None:
-        from rules import run_rule_episode
+        from .rules import run_rule_episode
         out = run_rule_episode(trace, rule, cfg, FRAME_SEED)
         return out["total_reward"], out["metrics"], out["bitrates_mbps"]
     from rollout import run_episode
@@ -169,7 +180,7 @@ def tune_rules(verbose=True):
     path = STUDY / "rule_tuning.json"
     if path.is_file():
         return json.loads(path.read_text())
-    from rules import RateRule, DelayRule, run_rule_episode
+    from .rules import RateRule, DelayRule, run_rule_episode
     from utils import trace_path
     cfg = base_cfg()
     traces = [CapacityTrace.from_csv(trace_path(cfg, n)) for n in cfg["data"]["validation_names"]]
@@ -197,7 +208,7 @@ def tune_rules(verbose=True):
 
 
 def make_rules():
-    from rules import RateRule, DelayRule
+    from .rules import RateRule, DelayRule
     tuned = tune_rules(verbose=False)
     return {"Rate rule": RateRule(**tuned["Rate rule"]["best"]),
             "Delay rule": DelayRule(**tuned["Delay rule"]["best"])}
@@ -206,14 +217,14 @@ def make_rules():
 # ----------------------------------------------------------------- training
 
 def is_trained(key, seed):
-    folder = Path("weights") / RUNS[key][0] / f"seed_{seed}"
-    return (folder / "best.zip").is_file() and (folder / "training.json").is_file()
+    folder = checkpoint_folder(RUNS[key][0], seed)
+    return (folder / "best.zip").is_file() and (folder / "settings.json").is_file()
 
 
 def train_one(key, seed, steps=None):
     from train import train
     cfg = run_cfg(key, seed, steps)
-    folder = Path("weights") / cfg["experiment_name"] / f"seed_{seed}"
+    folder = checkpoint_folder(cfg["experiment_name"], seed)
     print(f"\n=== Training {key} ({cfg['experiment_name']}), seed {seed} ===", flush=True)
     start = time.perf_counter()
     train(cfg, seed=seed, overwrite=True)   # overwrite only removes an unfinished run
@@ -228,7 +239,7 @@ def train_one(key, seed, steps=None):
 def evaluate_dqn(key, seed, force=False):
     from train import load_model
     cfg = run_cfg(key, seed)
-    ckpt = Path("weights") / cfg["experiment_name"] / f"seed_{seed}" / "best.zip"
+    ckpt = checkpoint_folder(cfg["experiment_name"], seed) / "best.zip"
     out_csv = STUDY / "dqn" / key / f"seed_{seed}.csv"
     out_meta = out_csv.with_suffix(".json")
     sha = _sha(ckpt)
@@ -312,5 +323,5 @@ def run_all(workers=1, worker=0, train_missing=True, steps=None):
                 evaluate_dqn(key, seed)
 
     print("\nStep 4/4: writing the report", flush=True)
-    from report import build_report
+    from .build import build_report
     return build_report()

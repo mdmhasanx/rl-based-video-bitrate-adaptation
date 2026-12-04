@@ -1,6 +1,6 @@
 # EE 5280 study report
 
-Generated automatically by `report.py`. Every number comes from the files in `results/study/`. Rerun `run_all()` to refresh.
+Generated automatically by `report/build.py`. Every number comes from the files in `results/tusher/study/`. Rerun `run_all()` to refresh.
 
 ## Status
 

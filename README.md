@@ -27,15 +27,16 @@ On the held-out trace `lg50_04`, the four-action DQN reduces its target when cap
 
 ## Four-action comparison study
 
-Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/study/report/report.md), [results CSV](results/study/report/all_results.csv), and [LaTeX tables](results/study/report/tables.tex) directly on GitHub.
+Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/tusher/study/report/report.md), [results CSV](results/tusher/study/report/all_results.csv), and [LaTeX tables](results/tusher/study/report/tables.tex) directly on GitHub.
 
-The study compares DQN with validation-tuned rate and delay rules, fixed bitrates, and the current-capacity oracle. The three-seed checkpoints are in the shared [weights directory](weights/). Study-specific code lives in [rules.py](rules.py), [study.py](study.py), and [report.py](report.py). Earlier results that share a filename with a different V4 result are under [results/study/archived/](results/study/archived/). The [original study snapshot](https://github.com/mdmhasanx/rl-based-video-bitrate-adaptation/tree/9ff9f96fb/Tusher_Karmakar) preserves the original notebook and simulator version.
+The study compares DQN with validation-tuned rate and delay rules, fixed bitrates, and the current-capacity oracle. Tusher’s additional checkpoints are under [weights/tusher/](weights/tusher/), alongside the shared checkpoints in [weights/](weights/). His saved outputs are under [results/tusher/](results/tusher/). The study code uses shared checkpoints where available. The [original study snapshot](https://github.com/mdmhasanx/rl-based-video-bitrate-adaptation/tree/9ff9f96fb/Tusher_Karmakar) preserves the original notebook and simulator version.
 
 ## Repository guide
 
 | Path | Contents |
 | --- | --- |
 | [main.ipynb](main.ipynb) | Training, evaluation, and study plots |
+| [report/](report/) | Evaluation, rule baselines, study runner, and report generation |
 | [testbed/](testbed/) | GStreamer sender, receiver, link emulator, and dashboard |
 | [data/](data/) | Capacity traces, train/test splits, and the [20-second demo trace](data/traces_sampled_capacity_every_100ms/demo/README.md) |
 | [weights/](weights/) | Saved checkpoints and matching settings |
