@@ -29,7 +29,7 @@ On the held-out trace `lg50_04`, the four-action DQN reduces its target when cap
 
 Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/tusher/study/report/report.md), [results CSV](results/tusher/study/report/all_results.csv), and [LaTeX tables](results/tusher/study/report/tables.tex) directly on GitHub.
 
-The study compares DQN with validation-tuned rate and delay rules, fixed bitrates, and the current-capacity oracle. Tusher’s additional checkpoints are under [weights/tusher/](weights/tusher/), alongside the shared checkpoints in [weights/](weights/). His saved outputs are under [results/tusher/](results/tusher/). The study code uses shared checkpoints where available. The [original study snapshot](https://github.com/mdmhasanx/rl-based-video-bitrate-adaptation/tree/9ff9f96fb/Tusher_Karmakar) preserves the original notebook and simulator version.
+The study compares DQN with validation-tuned rate and delay rules, fixed bitrates, and the current-capacity oracle. Additional checkpoints are under [weights/tusher/](weights/tusher/), alongside the shared checkpoints in [weights/](weights/). Saved outputs are under [results/tusher/](results/tusher/). 
 
 ## Repository guide
 
