@@ -34,11 +34,11 @@ Mean results on five held-out traces with varying capacity and a 100 ms frame de
 | DQN | 0.867 | 0.24 | 6.60 | 12.75 | 1.39 |
 | Capacity-aware oracle | 0.873 | 0.21 | 5.60 | 12.87 | 1.52 |
 
-*DQN is averaged over three training seeds. Its reward standard deviation is 0.001. The figure shows ±1 standard deviation for DQN. All controllers use the same evaluation frame seed.*
+*DQN is averaged over three training seeds. Its reward standard deviation is 0.001.*
 
 DQN earned higher reward than both feedback rules. The delay rule switched less often and had slightly fewer deadline misses than DQN. The oracle observes current link capacity.
 
-## Comparison study
+## Reproduce Comparison Study
 
 Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/tusher/study/report/report.md), [results CSV](results/tusher/study/report/all_results.csv), and [LaTeX tables](results/tusher/study/report/tables.tex) directly on GitHub.
 
