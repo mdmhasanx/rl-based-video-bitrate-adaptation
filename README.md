@@ -40,6 +40,8 @@ DQN earned higher reward than both feedback rules. The delay rule switched less 
 
 ## Reproduce Comparison Study
 
+Use `main.ipynb` for one checkpoint and `run_all.ipynb` for the full four-action study. The notebooks are entry points. `report/evaluate.py` runs held-out comparisons for one configuration, `report/study.py` coordinates the multi-seed study, and `report/plots.py` and `report/build.py` render the results.
+
 Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/tusher/study/report/report.md), [results CSV](results/tusher/study/report/all_results.csv), and [LaTeX tables](results/tusher/study/report/tables.tex) directly on GitHub.
 
 The study compares DQN with validation-tuned rate and delay rules, fixed bitrates, and the current-capacity oracle. Additional checkpoints are under [weights/tusher/](weights/tusher/), alongside the shared checkpoints in [weights/](weights/). Saved outputs are under [results/tusher/](results/tusher/). 
@@ -49,7 +51,7 @@ The study compares DQN with validation-tuned rate and delay rules, fixed bitrate
 | Path | Contents |
 | --- | --- |
 | [main.ipynb](main.ipynb) | Training, evaluation, and study plots |
-| [report/](report/) | Evaluation, rule baselines, study runner, and report generation |
+| [report/](report/) | Evaluation, plotting, rule baselines, study runner, and report generation |
 | [testbed/](testbed/) | GStreamer sender, receiver, link emulator, and dashboard |
 | [data/](data/) | Capacity traces, train/test splits, and the [20-second demo trace](data/traces_sampled_capacity_every_100ms/demo/README.md) |
 | [weights/](weights/) | Saved checkpoints and matching settings |
