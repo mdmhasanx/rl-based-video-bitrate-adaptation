@@ -25,7 +25,7 @@ conda env create --prefix ./.venv -f environment.yml
 
 On the held-out trace `lg50_04`, the four-action DQN reduces its target when capacity drops near 52 seconds. The capacity-aware oracle is a comparator that observes current link capacity.
 
-## Four-action comparison study
+## Comparison study
 
 Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/tusher/study/report/report.md), [results CSV](results/tusher/study/report/all_results.csv), and [LaTeX tables](results/tusher/study/report/tables.tex) directly on GitHub.
 
