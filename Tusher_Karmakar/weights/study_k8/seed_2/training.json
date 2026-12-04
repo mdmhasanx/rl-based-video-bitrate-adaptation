@@ -1,7 +1,0 @@
-{
-  "steps": 300000,
-  "gradient_updates": 74750,
-  "completed_episodes": 50,
-  "finalized_transitions": 300000,
-  "pending_at_stop": 0
-}

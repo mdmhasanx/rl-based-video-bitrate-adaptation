@@ -25,6 +25,12 @@ conda env create --prefix ./.venv -f environment.yml
 
 On the held-out trace `lg50_04`, the four-action DQN reduces its target when capacity drops near 52 seconds. The capacity-aware oracle is a comparator that observes current link capacity.
 
+## Four-action comparison study
+
+Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/study/report/report.md), [results CSV](results/study/report/all_results.csv), and [LaTeX tables](results/study/report/tables.tex) directly on GitHub.
+
+The study compares DQN with validation-tuned rate and delay rules, fixed bitrates, and the current-capacity oracle. The three-seed checkpoints are in the shared [weights directory](weights/). Study-specific code lives in [rules.py](rules.py), [study.py](study.py), and [report.py](report.py). Earlier results that share a filename with a different V4 result are under [results/study/archived/](results/study/archived/). The [original study snapshot](https://github.com/mdmhasanx/rl-based-video-bitrate-adaptation/tree/9ff9f96fb/Tusher_Karmakar) preserves the original notebook and simulator version.
+
 ## Repository guide
 
 | Path | Contents |
