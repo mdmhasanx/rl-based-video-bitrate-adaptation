@@ -4,9 +4,11 @@ An EE 5280 project on live video over a time-varying wireless link. A DQN select
 
 ## Demo
 
-https://github.com/user-attachments/assets/92f449e6-ac72-4734-8820-62c2face2162
+https://github.com/user-attachments/assets/f0db5dfc-62db-4663-b498-aa5a083f65bd
 
-It compares the received video at fixed 2 Mbps, fixed 16 Mbps, and with DQN on the same 20-second capacity trace.
+Fixed 2 Mbps, fixed 16 Mbps, and DQN replay the same 20-second window of `lg100_01` (24–44 s). The video shows one-second Luma SSIM and the percentage of frames that missed their deadline so far.
+
+![Capacity during the 20-second lg100_01 demo window](data/traces_sampled_capacity_every_100ms/demo/lg100_01_24_44.svg)
 
 ## Quick start
 
