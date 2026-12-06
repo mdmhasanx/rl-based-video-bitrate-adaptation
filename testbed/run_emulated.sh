@@ -49,6 +49,8 @@ VIEW=(--no-display); PREVIEW=(--no-preview)
 
 TRACE_FILE="$DATA/test/$TRACE.txt"
 TRACE_MODE=(--loop)
+SENDER_LOOP=(--loop)
+LISTEN=()
 if [[ -f "$DATA/demo/$TRACE.txt" ]]; then
     TRACE_FILE="$DATA/demo/$TRACE.txt"
     TRACE_MODE=(--start-on-video --hold-final)
@@ -56,8 +58,13 @@ if [[ -f "$DATA/demo/$TRACE.txt" ]]; then
         TRACE_MODE=(--start-on-video --loop)
     fi
 fi
+if [[ ${FULL_TRACE_REPLAY:-0} == 1 ]]; then
+    TRACE_MODE=(--start-on-video --hold-final)
+    SENDER_LOOP=()
+    LISTEN=(--listen 127.0.0.1)
+fi
 
-"$PY" "$HERE/link_emulator.py" --trace "$TRACE_FILE" "${RADIO[@]}" "${TRACE_MODE[@]}" \
+"$PY" "$HERE/link_emulator.py" --trace "$TRACE_FILE" "${RADIO[@]}" "${TRACE_MODE[@]}" ${LISTEN[@]+"${LISTEN[@]}"} \
     --log "$OUT/emu_$TAG.csv" > "$OUT/emu_$TAG.log" 2>&1 &
 EMU=$!
 QUALITY_DIR=$(mktemp -d "${TMPDIR:-/tmp}/ee5280-quality.XXXXXX")
@@ -70,5 +77,9 @@ if [[ ${MONITOR:-0} == 1 ]]; then
 fi
 trap 'kill $EMU $RX $MON 2>/dev/null || true; rm -rf -- "$QUALITY_DIR"' EXIT
 sleep 2
+if ! kill -0 "$EMU" "$RX" 2>/dev/null; then
+    printf 'Testbed startup failed. See emulator and receiver logs in %s\n' "$OUT" >&2
+    exit 1
+fi
 "$PY" "$HERE/sender.py" "${MODE[@]}" --video "$VIDEO" --port 6000 --feedback-port 6005 \
-    --loop "${PREVIEW[@]}" --quality-dir "$QUALITY_DIR" --duration "$DURATION" --log "$OUT/tx_$TAG.csv" | tail -6
+    ${SENDER_LOOP[@]+"${SENDER_LOOP[@]}"} "${PREVIEW[@]}" --quality-dir "$QUALITY_DIR" --duration "$DURATION" --log "$OUT/tx_$TAG.csv" | tail -6

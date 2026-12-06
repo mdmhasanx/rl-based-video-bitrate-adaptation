@@ -4,11 +4,28 @@ An EE 5280 project on live video over a time-varying wireless link. A DQN select
 
 ## Demo
 
-https://github.com/user-attachments/assets/f0db5dfc-62db-4663-b498-aa5a083f65bd
+https://github.com/user-attachments/assets/066c9463-471d-4d05-a15c-35d3237d858e
 
-Fixed 2 Mbps, fixed 16 Mbps, and DQN replay the same 20-second window of `lg100_01` (24–44 s). The video shows one-second Luma SSIM and the percentage of frames that missed their deadline so far.
+Fixed 2 Mbps, fixed 16 Mbps, and DQN replay the same 20-second window of `lg100_01` (24–44 s). The video shows one-second Luma SSIM the percentage of frames that missed their deadline so far, and raw link capacity in 100 ms steps.
 
 ![Capacity during the 20-second lg100_01 demo window](data/traces_sampled_capacity_every_100ms/demo/lg100_01_24_44.svg)
+
+## Reproduce the Real-Video Demo
+
+Activate the environment from `environment.yml` and download the
+[source clip](https://drive.google.com/file/d/1bRtfWfwv1_iYVefFPNzFnV_EJuNdsdMV/view?usp=sharing).
+From the repository root, run:
+
+```bash
+python demo.py --trace lg100_01_24_44 --video /path/to/capture4k_30fps_Aug_07_2026.mkv
+```
+
+[demo.py](demo.py) replays fixed 2 Mbps, fixed 16 Mbps, and the
+[best saved four-action DQN checkpoint](weights/tusher/sensitivity_v1_switching_03/seed_1/best.zip)
+with a 0.3 switching penalty. It prints Luma SSIM, frame deadline misses, and
+reward per decision, and saves a `comparison.csv` and raw logs under
+`testbed_runs/`. Omit `--trace` to run the full 110.5-second `lg100_01`
+trace used in the report.
 
 ## Quick start
 
