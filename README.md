@@ -2,31 +2,6 @@
 
 An EE 5280 project on live video over a time-varying wireless link. A DQN selects an encoder bitrate every 100 ms using sender queue measurements and receiver feedback. The project includes a trace-driven simulator, trained checkpoints, and a GStreamer testbed.
 
-## Demo
-
-https://github.com/user-attachments/assets/066c9463-471d-4d05-a15c-35d3237d858e
-
-Fixed 2 Mbps, fixed 16 Mbps, and DQN replay the same 20-second window of `lg100_01` (24–44 s). The video shows one-second Luma SSIM the percentage of frames that missed their deadline so far, and raw link capacity in 100 ms steps.
-
-![Capacity during the 20-second lg100_01 demo window](data/traces_sampled_capacity_every_100ms/demo/lg100_01_24_44.svg)
-
-## Reproduce the Real-Video Demo
-
-Activate the environment from `environment.yml` and download the
-[source clip](https://drive.google.com/file/d/1bRtfWfwv1_iYVefFPNzFnV_EJuNdsdMV/view?usp=sharing).
-From the repository root, run:
-
-```bash
-python demo.py --trace lg100_01_24_44 --video /path/to/capture4k_30fps_Aug_07_2026.mkv
-```
-
-[demo.py](demo.py) replays fixed 2 Mbps, fixed 16 Mbps, and the
-[best saved four-action DQN checkpoint](weights/tusher/sensitivity_v1_switching_03/seed_1/best.zip)
-with a 0.3 switching penalty. It prints Luma SSIM, frame deadline misses, and
-reward per decision, and saves a `comparison.csv` and raw logs under
-`testbed_runs/`. Omit `--trace` to run the full 110.5-second `lg100_01`
-trace used in the report.
-
 ## Quick start
 
 Run from the repository root in Bash on macOS, Linux, or Windows with WSL 2. Install Conda or Miniforge first.
@@ -64,6 +39,27 @@ Use `main.ipynb` for one checkpoint and `run_all.ipynb` for the full four-action
 Open [run_all.ipynb](run_all.ipynb) from the repository root with the same Python kernel used for the main notebook. Leave `RUN_STUDY = False` to view the saved tables and plots without running an evaluation. You can also read the [saved report](results/tusher/study/report/report.md), [results CSV](results/tusher/study/report/all_results.csv), and [LaTeX tables](results/tusher/study/report/tables.tex) directly on GitHub.
 
 The study compares DQN with validation-tuned rate and delay rules, fixed bitrates, and the current-capacity oracle. Additional checkpoints are under [weights/tusher/](weights/tusher/), alongside the shared checkpoints in [weights/](weights/). Saved outputs are under [results/tusher/](results/tusher/). 
+
+## Demo
+
+https://github.com/user-attachments/assets/066c9463-471d-4d05-a15c-35d3237d858e
+
+## Reproduce the Real-Video Demo
+
+Activate the environment from `environment.yml` and download the
+[source clip](https://drive.google.com/file/d/1bRtfWfwv1_iYVefFPNzFnV_EJuNdsdMV/view?usp=sharing).
+From the repository root, run:
+
+```bash
+python demo.py --trace lg100_01_24_44 --video /path/to/capture4k_30fps_Aug_07_2026.mkv
+```
+
+[demo.py](demo.py) replays fixed 2 Mbps, fixed 16 Mbps, and the
+[best saved four-action DQN checkpoint](weights/tusher/sensitivity_v1_switching_03/seed_1/best.zip)
+with a 0.3 switching penalty. It prints Luma SSIM, frame deadline misses, and
+reward per decision, and saves a `comparison.csv` and raw logs under
+`testbed_runs/`. Omit `--trace` to run the full 110.5-second `lg100_01`
+trace used in the report.
 
 ## Repository guide
 
